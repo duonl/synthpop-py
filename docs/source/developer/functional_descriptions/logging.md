@@ -78,4 +78,21 @@ The following is an exhaustive list of methods (in version 1.0.0) that should se
 ## 4. debug messages
 
 Debug messages should be helpful to diagnose unexpected behaviour. 
+Debug messages may be put in non-public methods.
 They should only be emitted to diagnose a condition that would otherwise be very hard to diagnose.
+Debug messages should only be placed when the following criteria are met:
+- The situation is known to be related to multiple bugs or unexpected behaviours.
+- The user has no obvious/easy other way to become aware of this situation:
+    - no warning from pandas, numpy, or sklearn
+    - nothing in the observed behaviour directly points to this situation.
+
+The following is a exhaustive list where debug messages should be placed (in version 1.0.0):
+- in `set_root_seed`, when `seed` is `None`. This might indicate reproducibility problems.
+- in `_BaseEncoder._apply_mapping`, when `X_val` is completely missing.
+    - This is conceptually unusual, and is related to previous bugs.
+    - the code gives no error or warning in this situation. 
+- in `PCAEncoder.fit`, when `X_val` is completely `nan`
+- in `MeanEncoder.fit`, when `valid_targets.size == 0`
+    - While this might be an aspect of the data, it has triggered bugs or cause unexpected results.
+    - It is unlikely that the user finds this out about the data, even if the user prints the data to the console.
+
