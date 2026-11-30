@@ -204,12 +204,13 @@ def _warn_on_rare_category(
         )
 
 
-def _make_progress_bar(main_task: str, transient: bool = False) -> Progress:
-    """
-    Makes a progress bar that can be used as a context manager.
-    The progress bar will show the text "main_task - subtask_description".
+# def _make_progress_bar(main_task: str, transient: bool = False) -> Progress:
+#     """
+#     Makes a progress bar that can be used as a context manager.
+#     The progress bar will show the text "main_task - subtask_description".
 
-    :param main_task: the name of the main task, for example "fitting cart"
-    :param transient: Set to ``True`` if the progress bar should disappear when the task is complete.
-    """
-    pass
+#     :param main_task: the name of the main task, for example "fitting cart"
+#     :param transient: Set to ``True`` if the progress bar should disappear when the task is complete.
+#     """
+#     pass
+# Creating the progressbar is left for another pull request.
