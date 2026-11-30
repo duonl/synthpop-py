@@ -95,4 +95,16 @@ The following is a exhaustive list where debug messages should be placed (in ver
 - in `MeanEncoder.fit`, when `valid_targets.size == 0`
     - While this might be an aspect of the data, it has triggered bugs or cause unexpected results.
     - It is unlikely that the user finds this out about the data, even if the user prints the data to the console.
+- in `tree_utils._fit_decision_tree_with_reachable_leaves`, every time it retries to fit the tree.
+    - This could be the cause of performance troubles, or a consequence of other bugs.
+    - There is no other way to know that this is happening.
 
+## 5. content and context of log messages
+
+- log messages that are about a specific column should have an attribute with that column name.
+    - this is valuable information for the log messages.
+    - this allows the user to filter based on column
+- info messages should have the following format: "{class_name}.{method_name} completed".
+- debug messages should have roughly this format: "{class_name}.{method_name}: {parameter name} is {condition}"
+
+**implementation tip:** method names can be captured when calling `logger.log`, so there is no need to manually write the method and class name in the log messages.
