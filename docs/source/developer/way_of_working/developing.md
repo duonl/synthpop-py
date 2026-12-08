@@ -27,10 +27,10 @@ git merge upstream/develop
 
 ### Prerequisites
 The project uses `Poetry` for dependency management.
-See the [website](https://python-poetry.org/docs/#installation) of `Poetry` for instructions on installing `Poetry`
+See the [website](https://python-poetry.org/docs/#installation) of `Poetry` for instructions on installing `Poetry`.
 
 ### Installing the Project
-If you want to contribute to the docs or build the documentation, you can install synthpop-py with the `docs` dependency group: `poetry install --with=docs`
+If you want to contribute to the docs or build the documentation, you can install synthpop-py with the `docs` dependency group: `poetry install --with=docs`.
 If you want to contribute to the code, we recommend that you include the development dependencies: `poetry install --with dev,docs`.
 
 We recommend to install the pre-commit hooks to improve code quality: `pre-commit install`.

@@ -128,8 +128,8 @@ Not always required, but important for data-heavy operations:
 
 - Code Spell Checker extension for vscode.
 - autopep8 extension for vscode.
-- pytest-cov for code coverage of the unit tests. (installed if you installed this package with the dev dependency group)
+- pytest-cov for code coverage of the unit tests. (Already installed if you installed this package with the dev dependency group)
 - pylint for code feedback and code analysis.
 
 CodeSpell and autopep8 are configured as pre-commit hooks. 
-Words that CodeSpell should ignore are in `words.txt`
+Words that CodeSpell should ignore are in `words.txt`.
