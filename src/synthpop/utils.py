@@ -12,17 +12,6 @@ from rich.progress import Progress
 str_dtype = np.dtypes.StringDType(na_object=np.nan)
 
 
-# def configure_output(columns: list[str] | None = None,
-#                      include_general: bool = True,
-#                      level: int = logging.WARNING,
-#                      # TODO: is this right?
-#                      format: str = 'col: %(column)s -  %(message)s',
-#                      show_progressbar: bool = True,
-#                      file_name: str | None = None) -> None:
-#     pass
-# configuring output is left to another pull request.
-
-
 def _to_stringdtype_array(x):
     if isinstance(x, list):
         return np.array(x, dtype=str_dtype)
@@ -204,13 +193,11 @@ def _warn_on_rare_category(
         )
 
 
-# def _make_progress_bar(main_task: str, transient: bool = False) -> Progress:
-#     """
-#     Makes a progress bar that can be used as a context manager.
-#     The progress bar will show the text "main_task - subtask_description".
+def _make_progress_bar(main_task: str) -> Progress:
+    """
+    Makes a progress bar that can be used as a context manager.
+    The progress bar will show the text "main_task - subtask_description".
 
-#     :param main_task: the name of the main task, for example "fitting cart"
-#     :param transient: Set to ``True`` if the progress bar should disappear when the task is complete.
-#     """
-#     pass
-# Creating the progressbar is left for another pull request.
+    :param main_task: the name of the main task, for example "fitting cart"
+    """
+    pass

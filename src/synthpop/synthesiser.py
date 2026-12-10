@@ -89,7 +89,7 @@ class Synthesiser:
                  special_syn_method: Dict[str,
                                           BaseSynthMethod | SynMethodCallable,
                                           ] | None = None,
-                 ) -> None:
+                 show_progressbar: bool = True) -> None:
 
         self.default_syn_method = default_syn_method
         self.column_order = column_order
