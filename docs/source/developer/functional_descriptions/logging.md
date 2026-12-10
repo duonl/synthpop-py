@@ -1,4 +1,4 @@
-# Logging
+# Logging and progress bar
 
 ## 1. Introduction
 The user needs as a way to see that the synthesis is running. The user also need to know what has happened during synthesis.
@@ -8,11 +8,14 @@ This information can be used to troubleshoot or to understand synthpop-py.
 The logging should not contain data. 
 The user provides no input for logging.
 
-The log messages are passed on to the `logging` module, so that user can handle log messages in a canonical way.
+The log messages are passed on to the `logging` module, so that user can handle log messages in the usual way for python packages.
 
-Synthpop-py does nothing further with the log messages.
-Filtering, formatting, and displaying is left to the user to configure.
-This results in the default behaviour, which is that warnings are printed to the console
+With the default settings:
+- The users sees a progressbar indicating the progress on the level of columns.
+- the log messages are displayed in the console in a user-friendly format (colors, layout, looks).
+- only warning messages (and errors) are displayed to the user.
+- log messages that are related to a specific column mention that column.
+
 
 ## 3. placement of info messages
 For info messages the following rules apply:
@@ -108,3 +111,9 @@ The following is a exhaustive list where debug messages should be placed (in ver
 - debug messages should have roughly this format: "{class_name}.{method_name}: {parameter name} is {condition}"
 
 **implementation tip:** method names can be captured when calling `logger.log`, so there is no need to manually write the method and class name in the log messages.
+
+## 6. user interaction
+
+The user should:
+- have a quick and easy way to prevent log handling to be configured. This should also disable the progress bar.
+- be able to configure logging the usual way (applying the code from the docs about the `logging` module should yield the same results.)
