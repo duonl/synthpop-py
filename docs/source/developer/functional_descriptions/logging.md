@@ -89,7 +89,7 @@ Debug messages should only be placed when the following criteria are met:
     - no warning from pandas, numpy, or sklearn
     - nothing in the observed behaviour directly points to this situation.
 
-The following is a exhaustive list where debug messages should be placed (in version 1.0.0):
+The following is an exhaustive list where debug messages should be placed (in version 1.0.0):
 - in `set_root_seed`, when `seed` is `None`. This might indicate reproducibility problems.
 - in `_BaseEncoder._apply_mapping`, when `X_val` is completely missing.
     - This is conceptually unusual, and is related to previous bugs.
