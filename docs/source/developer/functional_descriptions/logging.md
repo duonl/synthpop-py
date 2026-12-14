@@ -19,7 +19,7 @@ With the default settings:
 
 ## 3. placement of info messages
 For info messages the following rules apply:
-- info messages are send from public methods, so that the user can match the message with de docs.
+- info messages are send from methods that are part of the public API, so that the user can match the message with methods shown in the docs.
     - this implies that for example `_LeafNodeSampler` and `_build_feature_matrix` do not send info messages.
 - each public method sends at most one info message. This avoids flooding with info messages.
     - so if a method is reimplemented in a child class, either the parent method or the child method sends the info message, but not both.
