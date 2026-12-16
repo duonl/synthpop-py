@@ -112,7 +112,17 @@ The following is a exhaustive list where debug messages should be placed (in ver
 
 **implementation tip:** method names can be captured when calling `logger.log`, so there is no need to manually write the method and class name in the log messages.
 
-## 6. user interaction
+## 6. progressbar
+There should be a progressbar to inform the user of the progress of the entire synthesis process.
+This progressbar must:
+- be enabled by default.
+- show which column is currently being fit.
+- show how many columns are still to be fit.
+- show how many columns have been fit.
+- always show something that moves (something like a spinner) to prove that the process is still alive.
+
+
+## 7. user interaction
 
 The user should:
 - have a quick and easy way to prevent log handling to be configured. This should also disable the progress bar.
