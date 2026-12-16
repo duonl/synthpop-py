@@ -5,10 +5,27 @@ The user needs as a way to see that the synthesis is running. The user also need
 This information can be used to troubleshoot or to understand synthpop-py.
 
 ## 2. Input and output
-The logging should not contain data. 
+The logging should not contain the observed data. 
 The user provides no input for logging.
 
+The log messages can be based on the following inputs:
+- explicit arguments to method that creates the log messages:
+    - the message
+    - parameters to the message
+- data automatically captured using introspection (this is done by the `logging` module or packages), for example:
+    - name of the file where the message is created
+    - line number where the message is created
+    - class name and method name where the message is created
+- other automatically captured (by the `logging` module) data, for example:
+    - process name and ID
+    - timestamp
+    - thread name and ID
+- context data specific to synthpop-py:
+    - for now it's only the name of the column being fit.
+    
+
 The log messages are passed on to the `logging` module, so that user can handle log messages in the usual way for python packages.
+The output should be formatted in a user-friendly way and displayed in the console by default.
 
 With the default settings:
 - The users sees a progressbar indicating the progress on the level of columns.
@@ -112,7 +129,14 @@ The following is an exhaustive list where debug messages should be placed (in ve
 
 **implementation tip:** method names can be captured when calling `logger.log`, so there is no need to manually write the method and class name in the log messages.
 
-## 6. progressbar
+## 6. warnings
+The exact placement and content of warning messages is not in the scope of this document.
+The warnings should:
+- be compatible and consistent with the debug and info messages.
+- be compatible with the progressbar
+- supply the context of the warning in the same way that info and debug messages do.
+
+## 7. progressbar
 There should be a progressbar to inform the user of the progress of the entire synthesis process.
 This progressbar must:
 - be enabled by default.
@@ -122,7 +146,7 @@ This progressbar must:
 - always show something that moves (something like a spinner) to prove that the process is still alive.
 
 
-## 7. user interaction
+## 8. user interaction
 
 The user should:
 - have a quick and easy way to prevent log handling to be configured. This should also disable the progress bar.
