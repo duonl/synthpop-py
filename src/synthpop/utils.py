@@ -200,4 +200,4 @@ def _make_progress_bar(main_task: str) -> Progress:
 
     :param main_task: the name of the main task, for example "fitting cart"
     """
-    pass
+    raise NotImplemented()

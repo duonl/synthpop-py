@@ -75,7 +75,6 @@ markers = [
 [tool.autopep8]
 in-place = true # Make edits in the files
 recursive = true #run recursively over directories;
-aggressive = 3
 
 [tool.codespell]
 count = true

@@ -23,7 +23,7 @@ class Synthesiser:
     :param column_order: list of variable names or list of indexes to define the order in which the columns will be synthesised. Default is the column order of the original dataset.
     :param default_syn_method: Synthesis method to apply to each column, the ones defined in special_syn_method. Default synthesis method is CartMethod.
     :param special_syn_method: Dictionary of special synthesis method per variable.
-    :param show_progressbar: Boolean to activate or disable the synthesis progressbar.
+    :param show_progress_bar: Boolean to activate or disable the synthesis progressbar.
         If some variables should not follow the default_syn_method, they should be indicated in a dictionary
         where keys are variable names and values are `BaseSynthMethod` instances (like :class:`CartMethod`) or zero-argument callables returning `BaseSynthMethod` instances (like :func:`tune_cart`).
         By default, there is no special synthesis method.
@@ -87,10 +87,11 @@ class Synthesiser:
                  random_seed: int | None = None,
                  column_order: list[str] | list[int] | None = None,
                  default_syn_method: BaseSynthMethod | SynMethodCallable | None = None,
-                 special_syn_method: Dict[str,
-                                          BaseSynthMethod | SynMethodCallable,
-                                          ] | None = None,
-                 show_progressbar: bool = True) -> None:
+                 special_syn_method: Dict[
+                     str,
+                     BaseSynthMethod | SynMethodCallable,
+                 ] | None = None,
+                 show_progress_bar: bool = True) -> None:
 
         self.default_syn_method = default_syn_method
         self.column_order = column_order
