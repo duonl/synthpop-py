@@ -19,7 +19,7 @@ With the default settings:
 
 ## 3. placement of info messages
 For info messages the following rules apply:
-- info messages are send from public methods, so that the user can match the message with de docs.
+- info messages are send from methods that are part of the public API, so that the user can match the message with methods shown in the docs.
     - this implies that for example `_LeafNodeSampler` and `_build_feature_matrix` do not send info messages.
 - each public method sends at most one info message. This avoids flooding with info messages.
     - so if a method is reimplemented in a child class, either the parent method or the child method sends the info message, but not both.
@@ -48,7 +48,7 @@ For info messages the following rules apply:
         dtype=self.target_dtype_
     )
     ```
-    Creating a pandas series is a step in the process. It is something that can cause an error or take time (since there might be significant memory allocations)
+    Creating a `pandas` series is a step in the process. It is something that can cause an error or take time (since there might be significant memory allocations)
     `CartMethod.transform` should send a info message in this case:
     ```python
 
@@ -89,7 +89,7 @@ Debug messages should only be placed when the following criteria are met:
     - no warning from pandas, numpy, or sklearn
     - nothing in the observed behaviour directly points to this situation.
 
-The following is a exhaustive list where debug messages should be placed (in version 1.0.0):
+The following is an exhaustive list where debug messages should be placed (in version 1.0.0):
 - in `set_root_seed`, when `seed` is `None`. This might indicate reproducibility problems.
 - in `_BaseEncoder._apply_mapping`, when `X_val` is completely missing.
     - This is conceptually unusual, and is related to previous bugs.
