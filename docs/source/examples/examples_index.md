@@ -15,7 +15,7 @@ your_first_synthetic_dataset.md
 reproducible_synthesis.md
 generating_a_larger_dataset.md
 changing_the_synthesis_order.md
-
+diagnostics_and_troubleshooting.md
 ```
 
 ```{toctree}

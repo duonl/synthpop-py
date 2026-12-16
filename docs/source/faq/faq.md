@@ -79,6 +79,12 @@ When using this approach, consider how the strata are defined and how many synth
 
 </details>
 
+## other topics
+<details>
+<summary> How can I prevent synthpop-py from configuring handling log messages? </summary>
+Mention shortly how to do this, link to example.
+</details>
+
 ## Getting help and reporting an issue
 If you cannot find an answer in this FAQ or the rest of the documentation, search the
 existing [GitHub issues](https://github.com/duonl/synthpop-py/issues) first. Your question or problem may already have been discussed.
