@@ -45,7 +45,7 @@ For info messages the following rules apply:
     - for example: `get_feature_names_out` should not send an info message.
 - public methods that already make it obvious to the user that they succeeded should not send info messages:
     - for example, there can be little doubt that a plotting function has finished. It shows a plot when it's done.
-- info messages are send at the end of a method (the last line before `return`), so that it reports what has been done.
+- info messages are send at the end of a method, so that it reports what has been done.
 - suppose that the last thing a public method does before it returns is calling another public method. For example in `CartMethod.fit`:
     ```python
     self.method_.fit(X_dict, y_array)
@@ -54,7 +54,7 @@ For info messages the following rules apply:
     CartMethod.fit should not send an info message in this situation to avoid uninformative messages.
     If CartMethod.fit would send an info message, it would merely confirm that `return` works.
 
-    However the situation in  `CartMethod.transform` is different:
+    However the situation in `CartMethod.transform` is different:
     ```python
      result = self.method_.transform(X_dict)
 
