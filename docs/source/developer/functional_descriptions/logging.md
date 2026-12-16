@@ -48,7 +48,7 @@ For info messages the following rules apply:
         dtype=self.target_dtype_
     )
     ```
-    Creating a pandas series is a step in the process. It is something that can cause an error or take time (since there might be significant memory allocations)
+    Creating a `pandas` series is a step in the process. It is something that can cause an error or take time (since there might be significant memory allocations)
     `CartMethod.transform` should send a info message in this case:
     ```python
 
