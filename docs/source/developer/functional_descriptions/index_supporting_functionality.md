@@ -6,4 +6,5 @@
 :hidden:
 
 reproducibility.md
+logging.md
 ```
