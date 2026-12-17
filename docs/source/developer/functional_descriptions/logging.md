@@ -36,64 +36,18 @@ With the default settings:
 
 ## 3. placement of info messages
 For info messages the following rules apply:
-- info messages are send from methods that are part of the public API, so that the user can match the message with methods shown in the docs.
-    - this implies that for example `_LeafNodeSampler` and `_build_feature_matrix` do not send info messages.
+- info messages must be send from methods that are part of the public API, unless the rules below say otherwise. 
+    Info messages are send from the methods of the public api so that the user can match the info messages with the documentation.
+    Internal utilities, for example to sample from the leaf nodes, do not send info messages.
 - each public method sends at most one info message. This avoids flooding with info messages.
     - so if a method is reimplemented in a child class, either the parent method or the child method sends the info message, but not both.
-- special methods ( `__init__`) do not send info messages.
+- special methods do not send info messages. Special methods are methods that have a special technical role, and behave differently than other methods.
+    The exact list of methods that are special is defined by the programming language.
 - public methods to implement an API that we did not define do not send info messages.
-    - for example: `get_feature_names_out` should not send an info message.
 - public methods that already make it obvious to the user that they succeeded should not send info messages:
     - for example, there can be little doubt that a plotting function has finished. It shows a plot when it's done.
-- info messages are send at the end of a method, so that it reports what has been done.
-- suppose that the last thing a public method does before it returns is calling another public method. For example in `CartMethod.fit`:
-    ```python
-    self.method_.fit(X_dict, y_array)
-    return self
-    ```
-    CartMethod.fit should not send an info message in this situation to avoid uninformative messages.
-    If CartMethod.fit would send an info message, it would merely confirm that `return` works.
+- info messages are send at the end of a method, so that the info message proves that the method has ran without error.
 
-    However the situation in `CartMethod.transform` is different:
-    ```python
-     result = self.method_.transform(X_dict)
-
-    return pd.Series(
-        result,
-        index=X.index,
-        name=self.target_name_,
-        dtype=self.target_dtype_
-    )
-    ```
-    Creating a `pandas` series is a step in the process. It is something that can cause an error or take time (since there might be significant memory allocations)
-    `CartMethod.transform` should send a info message in this case:
-    ```python
-
-    result = pd.Series(self.method_.transform(X_dict),
-        index=X.index,
-        name=self.target_name_,
-        dtype=self.target_dtype_)
-
-    logger.info("CartMethod.transform complete")
-
-    return result
-    ```
-
-The following is an exhaustive list of methods (in version 1.0.0) that should send an info message:
-- `Synthesiser.fit`
-- `Synthesiser.generate`
-- `TreeClassifierMethod/TreeRegressorMethod.fit`
-    - the `transform` method does not send an info message, because `post_synth_transform` is done directly before return.
-    The info message in `CartMethod.transform` still makes it clear to the user that this step is completed. 
-- `CartMethod.transform`
-- `PCAEncoder/MeanEncoder.fit`
-- `PCAEncoder/MeanEncoder.transform`
-- `ReplaceMissingWithValue/MissingValuePredictor.prepare_data_for_fit`
-- `ReplaceMissingWithValue/MissingValuePredictor.post_synth_transform`
-- `CopyMethod.fit`
-- `CopyMethod.transform`
-- `SampleMethod.fit`
-- `SampleMethod.transform`
 
 ## 4. debug messages
 
@@ -107,17 +61,11 @@ Debug messages should only be placed when the following criteria are met:
     - nothing in the observed behaviour directly points to this situation.
 
 The following is an exhaustive list where debug messages should be placed (in version 1.0.0):
-- in `set_root_seed`, when `seed` is `None`. This might indicate reproducibility problems.
-- in `_BaseEncoder._apply_mapping`, when `X_val` is completely missing.
-    - This is conceptually unusual, and is related to previous bugs.
-    - the code gives no error or warning in this situation. 
-- in `PCAEncoder.fit`, when `X_val` is completely `nan`
-- in `MeanEncoder.fit`, when `valid_targets.size == 0`
-    - While this might be an aspect of the data, it has triggered bugs or cause unexpected results.
-    - It is unlikely that the user finds this out about the data, even if the user prints the data to the console.
-- in `tree_utils._fit_decision_tree_with_reachable_leaves`, every time it retries to fit the tree.
-    - This could be the cause of performance troubles, or a consequence of other bugs.
-    - There is no other way to know that this is happening.
+- When the root seed has been set.
+- When the feature set is filled with missing.
+- When the mean encoder has no valid target values
+- When the decision tree is fitted again, this was a workaround for a bug in scikit-learn.
+
 
 ## 5. content and context of log messages
 
