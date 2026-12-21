@@ -111,11 +111,11 @@ def _validate_1d_target(y: npt.NDArray, n_samples: int | None) -> npt.NDArray:
 
 def _standardise_array_dtypes(X: npt.ArrayLike) -> npt.NDArray:
     """
-    Helper to standardize a 1D or 2D array-like object to either:
+    Helper to standardise a 1D or 2D array-like object to either:
     - numeric numpy dtype for numeric data (e.g. float32).
     - `StringDType(na_object = np.nan)` for non-numeric data.
 
-    Missing values are normalized to `np.nan`.
+    Missing values are normalised to `np.nan`.
     """
 
     is_numeric = pd.api.types.is_numeric_dtype(np.asanyarray(X))

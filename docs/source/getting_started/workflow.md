@@ -4,7 +4,7 @@ synthpop-py follows a workflow for generating and evaluating synthetic data:
 
 ## 1. Prepare the data
 
-Start with an original dataset containing the variables you want to synthesize. synthpop-py uses [pandas](https://pandas.pydata.org/docs/index.html) as its primary data interface.
+Start with an original dataset containing the variables you want to synthesise. synthpop-py uses [pandas](https://pandas.pydata.org/docs/index.html) as its primary data interface.
 
 Datasets should be provided as a `pandas.DataFrame`, where rows represent observations and columns represent variables. Data cleaning and most preprocessing steps are outside the scope of synthpop-py for now and should be performed by the user before synthesis.
 
@@ -26,7 +26,7 @@ Synthetic data should be evaluated based on both **utility** and **privacy**.
 
 Utility evaluation measures whether the synthetic data preserves important characteristics of the original dataset. Privacy evaluation considers whether the synthetic data could reveal information about individuals in the original dataset.
 
-Common evaluation approaches include comparing univariate distributions and calculating multivariate measures such as Standardized Propensity Mean Squared Error (S_pMSE).
+Common evaluation approaches include comparing univariate distributions and calculating multivariate measures such as Standardised Propensity Mean Squared Error (S_pMSE).
 
 ## 5. Use and share synthetic data
 
@@ -36,7 +36,7 @@ After evaluation, synthetic data can be used for development, research, testing,
 
 ## Synthetic data
 
-Synthetic data is artificially generated data designed to reproduce the statistical properties of an observed dataset. Unlike anonymized versions of real data, synthetic datasets contain newly generated records rather than modified copies of original records.
+Synthetic data is artificially generated data designed to reproduce the statistical properties of an observed dataset. Unlike anonymised versions of real data, synthetic datasets contain newly generated records rather than modified copies of original records.
 
 ## Utility
 
