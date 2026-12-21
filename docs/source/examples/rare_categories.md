@@ -1,9 +1,14 @@
 # Risk of privacy loss due to rare categories
-
-When categorical data contain categories with very few observations, known as rare categories, they can possibly become a privacy risk. Because these categories are associated with only a small number of observations, they may make individuals or small groups more distinguishable than intended. 
+When categorical data contain categories with very few observations, known as rare categories, they can possibly become a privacy risk. Because these categories are associated with only a small number of observations, they may make individuals or small groups more distinguishable than intended.
 The following example demonstrates how rare (or unique) categorical values can cause overfitting, potentially increasing disclosure risk.
 
-The example uses a decision-tree-based synthesis method with a categorical predictor containing a unique value for every observation. Because the predictor uniquely identifies each observation, the decision tree can create homogeneous leaf nodes during fitting where all observations have the same target value. Sampling from these leaf nodes introduces little or no randomness because all possible sampled values are identical, causing the synthetic target values to reproduce the original target values.
+When fitting a synthesiser with CART-based synthesis methods, synthpop-py may issue a warning if a predictor contains many rare categories. This warning may look like:
+
+> Warning: Categorical predictor contains categories occurring fewer than 5 times for more than 25% of the rows.
+
+This example explains why this warning is generated and demonstrates the potential privacy implications.
+
+We use a decision-tree-based synthesis method with a categorical predictor containing a unique value for every observation. Because the predictor uniquely identifies each observation, the decision tree can create homogeneous leaf nodes during fitting where all observations have the same target value. Sampling from these leaf nodes introduces little or no randomness because all possible sampled values are identical, causing the synthetic target values to reproduce the original target values.
 
 This example is intentionally constructed to demonstrate a potential failure mode. It does not imply that decision-tree-based synthesis methods will generally reproduce target variables exactly. Rather, it illustrates why the structure and cardinality of the input data should be considered when evaluating privacy.
 
@@ -107,10 +112,10 @@ plt.show()
 
 
 
-```{figure} ../_static/images/rare_categories_decision_tree.svg 
+```{figure} ../_static/images/rare_categories_decision_tree.svg
 :width: 100%
-```  
-    
+```
+
 
 
 Because the predictor contains 100 different values and the target contains only 10 possible values, the tree can separate observations into groups that are homogeneous with respect to the target. The synthesis model has captured the relationship between the predictor and target too precisely for this dataset.
@@ -119,7 +124,7 @@ This is an example of [overfitting](https://en.wikipedia.org/wiki/Overfitting) i
 
 A similar issue can occur in realistic datasets when a variable contains rare categories that are strongly associated with a sensitive variable.
 
-For example, suppose you have a dataset about traffic safety for employees of a company. The first column indicates the mode of transportation to work. The second column contains the number of days of sick leave taken by the employee, which is sensitive information. While most employees come to work by public transit, bike, or foot, there are two employees who commute by trike. The value "trike" is a rare category for the first column. The synthetic dataset would reveal the exact amount of sick leave days for the employees going to work by trike. So, in this scenario, if you have this synthetic dataset and know that your coworker comes to work by trike, you can infer information regarding their health. 
+For example, suppose you have a dataset about traffic safety for employees of a company. The first column indicates the mode of transportation to work. The second column contains the number of days of sick leave taken by the employee, which is sensitive information. While most employees come to work by public transit, bike, or foot, there are two employees who commute by trike. The value "trike" is a rare category for the first column. The synthetic dataset would reveal the exact amount of sick leave days for the employees going to work by trike. So, in this scenario, if you have this synthetic dataset and know that your coworker comes to work by trike, you can infer information regarding their health.
 
 As such, if the synthesis model reproduces this relationship exactly, a third-party with knowledge of the rare category may be able to infer the sensitive characteristic from the synthetic data.
 

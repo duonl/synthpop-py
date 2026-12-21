@@ -30,10 +30,9 @@ The project uses `Poetry` for dependency management.
 See the [website](https://python-poetry.org/docs/#installation) of `Poetry` for instructions on installing `Poetry`
 
 ### Installing the Project
-If you want to contribute to the docs or build the documentation, you can install synthpop-py with the `docs` dependency group: `poetry install --with=docs`
-If you want to contribute to the code, we recommend that you include the development dependencies: `poetry install --with dev,docs`.
+If you want to contribute to the docs or build the documentation, you can install synthpop-py with the `docs` dependency group: `poetry install --with=docs`.
 
-We recommend to install the pre-commit hooks to improve code quality: `pre-commit install`.
+If you want to contribute to the code, we recommend that you include the development dependencies: `poetry install --with dev,docs`.
 
 ### Updating the Documentation
 After modifying documentation, open a terminal in the root of the repository. Run the following commands to update the rendered documentation:

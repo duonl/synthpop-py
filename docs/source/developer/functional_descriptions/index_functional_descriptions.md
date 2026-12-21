@@ -22,7 +22,7 @@ SYN--->SYNP["Workflow:<br/><a href='SynthpopSynthesis.html'>synthpop synthesis</
 SYN-->PREP[Data preparation]
 SYN-->METH[Synthesis methods]
 
-PREP-->ENC["encoding:<br/><a href='Mean-encoding.html'>Mean encoding</a><br/><a href='PCA-encoding.html'>PCA encoding</a>"]
+PREP-->ENC["Encoding:<br/><a href='Mean-encoding.html'>Mean encoding</a><br/><a href='PCA-encoding.html'>PCA encoding</a>"]
 PREP-->MISS["Missing value handling:<br/><a href='MissingValuePredictor.html'>Missing value predictor</a>"]
 
 METH-->CART["<a href='CART.html'>CART method</a>"]
@@ -32,7 +32,7 @@ METH-->SAMPLE["<a href='Sample-method.html'>Sample method</a>"]
 EVAL-->UTIL["Utility metrics:<br/><a href='S_pMSE.html'>Pairwise S_pMSE</a>"]
 EVAL-->PLOT["Plotting:<br/><a href='univariate_distributions.html'>Univariate distributions</a><br/><a href='S_pMSE_heatmap.html'>Pairwise S_pMSE heatmap</a>"]
 
-SUP-->REPR["<a href='reproducibility.html'>Reproducibility and randomness</a><br/><a href='logging.html'>logging</a>"]
+SUP-->REPR["<a href='reproducibility.html'>Reproducibility and randomness</a><br/><a href='logging.html'>Logging and Progress Reporting</a>"]
 ```
 
 ## Synthesis

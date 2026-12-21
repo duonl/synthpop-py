@@ -13,7 +13,7 @@ You may see a warning such as:
 
 This warning means that a categorical predictor used by {class}`~synthpop.methods.cart_synth.CartMethod` contains at least 25% of observations belonging to **rare categories**. By default, a category is considered rare when it occurs fewer than `rare_categories_threshold` times. The default value of `rare_categories_threshold` is 5.
 
-Rare categories can increase the risk of {ref}`unintended attribute disclosure <6122-rare-categories>`. When a category contains only a few observations, CART may create a decision-tree group containing only those observations. If the target values in that group are also unique or uncommon, the synthetic data may reproduce information about individuals in that group more closely than intended. 
+Rare categories can increase the risk of {ref}`unintended attribute disclosure <6122-rare-categories>`. When a category contains only a few observations, CART may create a decision-tree group containing only those observations. If the target values in that group are also unique or uncommon, the synthetic data may reproduce information about individuals in that group more closely than intended.
 
 The warning is therefore a privacy safeguard. It does not stop synthesis; synthesis continues after the warning. However, you should carefully consider the potential privacy risk and evaluate the privacy protection of your synthetic dataset.
 
@@ -35,7 +35,7 @@ tuned_cart = tune_cart(rare_categories_threshold=0)
 
 synthesiser = Synthesiser(default_syn_method=tuned_cart)
 ```
-Disabling the check only suppresses the warning; it does not remove the underlying privacy risk. See the {ref}`User Guide: Rare categories and overfitting <6122-rare-categories>` and [Example: Risk of privacy loss due to rare categories](../examples/rare_categories.md) for more information. 
+Disabling the check only suppresses the warning; it does not remove the underlying privacy risk. See the {ref}`User Guide: Rare categories and overfitting <6122-rare-categories>` and [Example: Risk of privacy loss due to rare categories](../examples/rare_categories.md) for more information.
 
 The rare-category check can also be configured when {ref}`configuring CART directly <314-configuring-cart>`. See [Example: Configure CART directly](../examples/configure_cart_directly.md) to see how.
 
@@ -66,7 +66,7 @@ If a high-cardinality variable is useful for capturing a relationship but is too
 CART implements a principal component method to process categorical data. By default, synthpop-py retains all principal components, but users can reduce the dimensionality. Reducing the number of components can reduce the computational cost of this preprocessing and the subsequent modelling. However, using fewer components can also remove information from the representation of the categorical data, so this is a trade-off between computational cost and the information available to the model. See [Example: Use the `tune_cart` function](../examples/tune_cart_function.md) to learn how to choose a different number of principal components.
 
 **Consider changing the synthesis order.**<br>
-synthpop-py uses previously synthesised variables as predictors for the target column. Therefore, the synthesis order determines which variables are available as predictors for each subsequent variable. If a high-cardinality variable is placed early in the synthesis column order, it will be used as a predictor for many later variables. Moving it later in the synthesis order means that it will not be available as a predictor for those earlier variables, which can reduce the amount of computation required for subsequent models. However, moving the variable to the end does not necessarily make the synthesis of that variable itself faster. 
+synthpop-py uses previously synthesised variables as predictors for the target column. Therefore, the synthesis order determines which variables are available as predictors for each subsequent variable. If a high-cardinality variable is placed early in the synthesis column order, it will be used as a predictor for many later variables. Moving it later in the synthesis order means that it will not be available as a predictor for those earlier variables, which can reduce the amount of computation required for subsequent models. However, moving the variable to the end does not necessarily make the synthesis of that variable itself faster.
 
 Changing the synthesis order can also affect the statistical utility of the synthetic data. The order should therefore be chosen based on both computational considerations and the relationships that you want to preserve. See {ref}`User Guide 2.2.4: Changing the column order <224-column-order>` and [Example: Change the synthesis order](../examples/changing_the_synthesis_order.md) for more information.
 
@@ -79,10 +79,10 @@ When using this approach, consider how the strata are defined and how many synth
 
 </details>
 
-## other topics
+## Supporting functionality
 <details>
-<summary> How can I prevent synthpop-py from configuring handling log messages? </summary>
-Mention shortly how to do this, link to example.
+<summary> How can I prevent synthpop-py from configuring log message handling? </summary>
+ADD! Mention shortly how to do this, link to example.
 </details>
 
 ## Getting help and reporting an issue
