@@ -442,6 +442,79 @@ def test_column_mismatch_raises():
         plot_univariate_distributions(orig, syn, None)
 
 
+@pytest.mark.parametrize(
+    "orig, syn",
+    [
+        (
+            pd.DataFrame({"a": [1, 2], "b": [3, 4]}),
+            pd.DataFrame({"a": [1, 2]}),
+        ),  # missing column
+        (
+            pd.DataFrame({"a": [1, 2]}),
+            pd.DataFrame({"a": [1, 2], "b": [3, 4]}),
+        ),  # extra column
+    ],
+)
+def test_mismatched_columns_raise(orig, syn):
+    """Raise ValueError when datasets have missing or extra columns."""
+    with pytest.raises(
+        ValueError,
+        match="Original and synthetic datasets must have identical columns.",
+    ):
+        plot_univariate_distributions(orig, syn, save_path=None, interactive=False)
+
+
+@pytest.mark.parametrize(
+    "orig, syn",
+    [
+        (
+            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
+            pd.DataFrame([[1, 3, 2]], columns=["a", "b", "a"]),
+        ),  # reordered duplicates with matching multiplicities
+        (
+            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
+            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
+        ),  # identical ordered duplicates
+        (
+            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
+            pd.DataFrame([[1, 3]], columns=["a", "b"]),
+        ),  # duplicates in original dataset only
+        (
+            pd.DataFrame([[1, 3]], columns=["a", "b"]),
+            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
+        ),  # duplicates in synthetic dataset only
+    ],
+)
+def test_duplicate_column_names_raise(orig, syn):
+    """Raise ValueError when either dataset contains duplicate column names."""
+    with pytest.raises(
+        ValueError,
+        match="Original and synthetic datasets must have unique column names.",
+    ):
+        plot_univariate_distributions(orig, syn, save_path=None, interactive=False)
+
+
+def test_different_column_order_is_accepted():
+    """Accept reordered columns, plot in original order, match by name, and preserve inputs."""
+    orig = pd.DataFrame({"a": [1, 2, 3], "b": ["x", "y", "z"]})
+    syn = pd.DataFrame({"b": ["z", "x", "y"], "a": [3, 1, 2]})
+    orig_copy = orig.copy(deep=True)
+    syn_copy = syn.copy(deep=True)
+
+    result = plot_univariate_distributions(orig, syn, save_path=None, interactive=False)
+
+    assert isinstance(result, list)
+    assert len(result) == len(orig.columns)
+    assert all(isinstance(fig, go.Figure) for fig in result)
+    assert [fig.layout.xaxis.title.text for fig in result] == ["a", "b"]
+    assert result[0].data[0].x.tolist() == [1, 2, 3]
+    assert result[0].data[1].x.tolist() == [3, 1, 2]
+    assert set(result[1].data[0].x) == {"x", "y", "z"}
+    assert set(result[1].data[1].x) == {"x", "y", "z"}
+    pd.testing.assert_frame_equal(orig, orig_copy)
+    pd.testing.assert_frame_equal(syn, syn_copy)
+
+
 def test_output_is_go_figure():
     orig = pd.DataFrame({"a": [1, 2], "b": ["a", "b"]})
     syn = pd.DataFrame({"a": [1, 2], "b": ["a", "b"]})

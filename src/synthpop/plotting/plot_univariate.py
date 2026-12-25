@@ -280,7 +280,8 @@ def plot_univariate_distributions(
     charts. Missing value counts for both datasets are included as plot
     annotations.
 
-    The original and synthetic datasets must contain identical columns.
+    The original and synthetic datasets must contain identical unique column names,
+    though the column order may differ.
     Variables are processed independently and visualised sequentially in a
     single HTML document to support scrolling and browser-based search.
 
@@ -291,8 +292,9 @@ def plot_univariate_distributions(
     is provided, a temporary HTML file is created and opened only when
     interactive mode is enabled.
 
-    :param orig_df: Original/observed dataset.
-    :param syn_df: Synthetic dataset. Must contain the same columns as `orig_df`.
+    :param orig_df: Original/observed dataset. Must have unique column names.
+    :param syn_df: Synthetic dataset. Must have unique column names matching `orig_df`,
+        though the column order may differ.
     :param save_path: Directory where the HTML output file will be written.
         If a relative path is provided, it is resolved relative to the current working
         directory. The directory is created if it does not already exist (including)
@@ -363,7 +365,10 @@ def plot_univariate_distributions(
     if not isinstance(syn_df, pd.DataFrame):
         raise ValueError(
             f"The synthetic data should be a pandas DataFrame, got {type(syn_df)} instead.")
-    if list(orig_df.columns) != list(syn_df.columns):
+    if not orig_df.columns.is_unique or not syn_df.columns.is_unique:
+        raise ValueError(
+            "Original and synthetic datasets must have unique column names.")
+    if set(orig_df.columns) != set(syn_df.columns):
         raise ValueError(
             "Original and synthetic datasets must have identical columns.")
 
