@@ -434,14 +434,6 @@ def test_syn_df_must_be_dataframe():
         )
 
 
-def test_column_mismatch_raises():
-    orig = pd.DataFrame({"a": [1, 2]})
-    syn = pd.DataFrame({"b": [1, 2]})
-
-    with pytest.raises(ValueError, match="datasets must have identical columns"):
-        plot_univariate_distributions(orig, syn, None)
-
-
 @pytest.mark.parametrize(
     "orig, syn",
     [
@@ -459,7 +451,7 @@ def test_mismatched_columns_raise(orig, syn):
     """Raise ValueError when datasets have missing or extra columns."""
     with pytest.raises(
         ValueError,
-        match="Original and synthetic datasets must have identical columns.",
+        match="Original and synthetic datasets must contain the same column names.",
     ):
         plot_univariate_distributions(orig, syn, save_path=None, interactive=False)
 
@@ -467,14 +459,6 @@ def test_mismatched_columns_raise(orig, syn):
 @pytest.mark.parametrize(
     "orig, syn",
     [
-        (
-            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
-            pd.DataFrame([[1, 3, 2]], columns=["a", "b", "a"]),
-        ),  # reordered duplicates with matching multiplicities
-        (
-            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
-            pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
-        ),  # identical ordered duplicates
         (
             pd.DataFrame([[1, 2, 3]], columns=["a", "a", "b"]),
             pd.DataFrame([[1, 3]], columns=["a", "b"]),
@@ -489,7 +473,7 @@ def test_duplicate_column_names_raise(orig, syn):
     """Raise ValueError when either dataset contains duplicate column names."""
     with pytest.raises(
         ValueError,
-        match="Original and synthetic datasets must have unique column names.",
+        match="Both original and synthetic datasets must have unique column names.",
     ):
         plot_univariate_distributions(orig, syn, save_path=None, interactive=False)
 

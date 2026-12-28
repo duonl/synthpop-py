@@ -367,10 +367,13 @@ def plot_univariate_distributions(
             f"The synthetic data should be a pandas DataFrame, got {type(syn_df)} instead.")
     if not orig_df.columns.is_unique or not syn_df.columns.is_unique:
         raise ValueError(
-            "Original and synthetic datasets must have unique column names.")
+            "Both original and synthetic datasets must have unique column names."
+        )
+
     if set(orig_df.columns) != set(syn_df.columns):
         raise ValueError(
-            "Original and synthetic datasets must have identical columns.")
+            "Original and synthetic datasets must contain the same column names."
+        )
 
     figures = [
         _plot_single_distribution(
