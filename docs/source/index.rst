@@ -37,81 +37,85 @@ synthpop-py documentation
       :img-top: ../source/_static/index-images/getting_started.svg
       :text-align: center
 
-      Getting started
-      ^^^
+      .. card-header::
+
+         Getting started
 
       New to synthpop-py? Check out the getting started guide. 
       It introduces the key concepts behind synthpop-py and includes step-by-step installation instructions 
       to help you begin creating synthetic datasets.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: getting_started/getting_started
-         :expand:
-         :color: secondary
-         :click-parent:
+         .. button-ref:: getting_started/getting_started
+            :expand:
+            :color: secondary
+            :click-parent:
 
-         To the getting started guide
+            To the getting started guide
 
    .. grid-item-card::
       :img-top: ../source/_static/index-images/user_guide.svg
       :text-align: center
 
-      User guide
-      ^^^
+      .. card-header::
+
+         User guide
 
       The user guide provides in-depth information on the key concepts of synthpop-py, 
       including useful background information, examples, and explanations 
       to help you understand how synthetic datasets are generated and used.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: user_guides/user_guides_index
-         :expand:
-         :color: secondary
-         :click-parent:
+         .. button-ref:: user_guides/user_guides_index
+            :expand:
+            :color: secondary
+            :click-parent:
 
-         To the user guide
+            To the user guide
 
    .. grid-item-card::
       :img-top: ../source/_static/index-images/api.svg
       :text-align: center
 
-      API reference
-      ^^^
+      .. card-header::
+
+         API reference
 
       The reference guide contains a detailed description of the functions, modules, and objects included in synthpop-py. 
       It explains how specific methods work, and which parameters can be used. 
       It assumes that you have a basic understanding of synthpop-py's core concepts.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: api_reference/synthpop
-         :expand:
-         :color: secondary
-         :click-parent:
+         .. button-ref:: api_reference/synthpop
+            :expand:
+            :color: secondary
+            :click-parent:
 
-         To the API reference guide
+            To the API reference guide
 
    .. grid-item-card::
       :img-top: ../source/_static/index-images/contributor.svg
       :text-align: center
 
-      Developer's guide
-      ^^^
+      .. card-header::
+
+         Developer's guide
 
       Saw a typo? Want to contribute to the codebase? 
       Help improve the documentation, add examples, or suggest new features? 
       The developer's guide will guide you through the process of improving synthpop-py.
 
-      +++
+      .. card-footer::
 
-      .. button-ref:: developer/developer_index
-         :expand:
-         :color: secondary
-         :click-parent:
+         .. button-ref:: developer/developer_index
+            :expand:
+            :color: secondary
+            :click-parent:
 
-         To the developer's guide
+            To the developer's guide
 
 
 .. README
