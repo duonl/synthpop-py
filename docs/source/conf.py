@@ -70,6 +70,8 @@ myst_enable_extensions = [
     "attrs_inline",
 ]
 
+sd_card_legacy_separators = False
+
 myst_heading_anchors = 4
 
 autodoc_member_order = "bysource"
