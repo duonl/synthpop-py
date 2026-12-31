@@ -59,8 +59,8 @@ def _make_text_matrix(matrix: pd.DataFrame, show_values: bool) -> pd.DataFrame:
     Convert a numeric matrix into a string matrix for plotting.
 
     S_pMSE values equal to zero in the original matrix are replaced with
-    the string "CONSTANT VARIABLE", representing cases where the S_pMSE
-    is undefined because the variable is constant.
+    the string "IDENTICAL DISTRIBUTIONS", indicating that the original
+    and synthetic distributions are identical.
 
     :param matrix: NxN numpy matrix
     :param show_values: Whether the S_pMSE values are shown in the plot
@@ -77,8 +77,7 @@ def _make_text_matrix(matrix: pd.DataFrame, show_values: bool) -> pd.DataFrame:
         matrix.isna(),
         "UNDEFINED",
     )
-
-    text_matrix = text_matrix.mask(matrix == 0, "CONSTANT VARIABLE")
+    text_matrix = text_matrix.mask(matrix == 0, "IDENTICAL DISTRIBUTIONS")
 
     return text_matrix
 
@@ -117,7 +116,7 @@ def _make_heatmap(
     :param matrix: pandas DataFrame of the categorised S_pMSE
     :param text_matrix: pandas DataFrame of the same shape as ``matrix``
         containing the text displayed in each heatmap cell (e.g. rounded
-        values, "CONSTANT VARIABLE" or "UNDEFINED" for combinations not present in the input S_pMSE data).
+        values, "IDENTICAL DISTRIBUTIONS" or "UNDEFINED" for combinations not present in the input S_pMSE data).
     :param colour_scale: Plotly-compatible colour scale applied to the heatmap.
     :param bins: Sequence of bin edges used to categorise the S_pMSE values.
     :param bin_labels: Labels corresponding to the bins, displayed on the
@@ -251,7 +250,7 @@ def plot_spmse(
     bins = [0, 3, 10, 30, 100, np.inf]
     bin_labels = [
         "UNDEFINED",
-        "CONSTANT VARIABLE",
+        "IDENTICAL DISTRIBUTIONS",
         "(0,3]",
         "(3,10]",
         "(10,30]",
@@ -271,7 +270,7 @@ def plot_spmse(
 
     # Make matrix gives back the categories corresponding to the bins
     # Reserve category 0 for UNDEFINED pairwise combinations
-    # Category 1 then represents constant variables (S_pMSE == 0)
+    # Category 1 then represents identical distributions (S_pMSE == 0)
     # Category 2 then becomes the (0, 3] bin, and so on
 
     colour_scale = _get_colour_scale()
