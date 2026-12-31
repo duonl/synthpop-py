@@ -143,8 +143,8 @@ def test_make_text_matrix_test_show_values():
 
     output = pd.DataFrame(
         [
-            ["UNDEFINED", "CONSTANT VARIABLE", "1.0", "46.49"],
-            ["CONSTANT VARIABLE", "CONSTANT VARIABLE", "3.0", "UNDEFINED"],
+            ["UNDEFINED", "IDENTICAL DISTRIBUTIONS", "1.0", "46.49"],
+            ["IDENTICAL DISTRIBUTIONS", "IDENTICAL DISTRIBUTIONS", "3.0", "UNDEFINED"],
             ["3.0", "9.0", "46.43", "10534.0"],
             ["56.0", "UNDEFINED", "473842.49", "8.0"],
         ],
@@ -224,8 +224,8 @@ def heatmap_inputs():
 
     text_matrix = pd.DataFrame(
         [
-            ["UNDEFINED", "CONSTANT VARIABLE", "1.0", "46,49"],
-            ["CONSTANT VARIABLE", "CONSTANT VARIABLE", "3.00", "UNDEFINED"],
+            ["UNDEFINED", "IDENTICAL DISTRIBUTIONS", "1.0", "46,49"],
+            ["IDENTICAL DISTRIBUTIONS", "IDENTICAL DISTRIBUTIONS", "3.00", "UNDEFINED"],
             ["3", "9.", "46,34", "104534"],
             ["56", "UNDEFINED", "473842.49", "8"],
         ],
@@ -235,7 +235,7 @@ def heatmap_inputs():
 
     bin_labels = [
         "UNDEFINED",
-        "CONSTANT VARIABLE",
+        "IDENTICAL DISTRIBUTIONS",
         "(0,3]",
         "(3,10]",
         "(10,30]",
